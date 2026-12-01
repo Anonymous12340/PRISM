@@ -1,4 +1,10 @@
 dataset,seed,task,method,status,rmse,auc,f1
+seoul_bike,42,regression,current_Full,passed,345.037676674542,,
+seoul_bike,123,regression,current_Full,passed,345.037676674542,,
+seoul_bike,456,regression,current_Full,passed,358.2123429358935,,
+garment_productivity,42,regression,current_Full,passed,0.1410357139083788,,
+garment_productivity,123,regression,current_Full,passed,0.1410357139083788,,
+garment_productivity,456,regression,current_Full,passed,0.1410357139083788,,
 telco_churn,42,classification,current_Full,passed,,0.8365534924754039,0.5805084745762712
 telco_churn,123,classification,current_Full,passed,,0.8523301226326028,0.6033057851239669
 telco_churn,456,classification,current_Full,passed,,0.8553430565802168,0.6180257510729614

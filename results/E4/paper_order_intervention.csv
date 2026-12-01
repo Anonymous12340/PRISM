@@ -1,0 +1,7 @@
+dataset,seed,applicable,sequence_changed,legal_nonidentity_permutations,full_primitive_operations,training_values_or_rows_changed,training_column_order_changed,primary_predictions_changed,status
+bank_marketing,42,False,False,0,0,False,False,False,passed
+bank_marketing,123,False,False,0,1,False,False,False,passed
+bank_marketing,456,True,True,5,3,False,False,False,passed
+diamonds,42,False,False,0,0,False,False,False,passed
+diamonds,123,False,False,0,1,False,False,False,passed
+diamonds,456,False,False,0,0,False,False,False,passed

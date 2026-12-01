@@ -1,5 +1,5 @@
 {
-  "system_name": "PRISM: Orchestrating Contract Normalization and Multi-Expert Candidate Fusion for Task-Aware Tabular Data Quality",
+  "system_name": "PRISM: Planned Repair and In-Context Synthesis for Task-Aware Tabular Data Quality",
   "frozen_version": "export_shift_schema_stability_20261118 (CONFIRMED_VERSION.json, formal_version_fixed=true)",
   "experiments": {
     "E1": {
@@ -18,7 +18,8 @@
           "direct_neural_reference",
           "fixed_blend_reference"
         ],
-        "server_source": "results/e1_current_frozen_full_20261118/deliverables/SCORE_REPORT.csv"
+        "server_source": "results/e1_current_frozen_full_20261118/deliverables/SCORE_REPORT.csv",
+        "evaluation": "Matched development-pool holdouts. Compare original_Full vs Full_neural_experts. Shared-table classification uses four-estimator TabPFN."
       }
     },
     "E2": {
@@ -44,25 +45,37 @@
         ],
         "server_source_clean_reg": "results/e2_frozen_system_20261118/deliverables/summary.csv",
         "server_source_composite_cls": "results/e2_composite_four_class_20261118/deliverables/summary.csv"
+      },
+      "normalized_comparison": {
+        "file": "E2/composite_diagnostics_per_seed.csv",
+        "source": "e2_composite_four_class_20261118/deliverables/diagnostics.csv",
+        "scope": "Same normalized inputs for tree, direct expert, blend and selected system; N=5."
       }
     },
     "E3": {
-      "description": "Controlled error injection (airline_satisfaction, diamonds; 5 error types x 3 rates; 6 methods; N=10; seeds 42/123/456)",
-      "frozen_system_and_baselines": {
-        "methods": [
-          "raw",
-          "standard",
-          "caafe",
-          "llmfe",
-          "classical_clean",
-          "ours"
+      "description": "Controlled training error injection with the tree-only predecessor, five errors, three rates, and three seeds on four tables.",
+      "paper_score_export": {
+        "file": "E3/paper_injection_per_seed.csv",
+        "datasets": [
+          "airline_satisfaction",
+          "bank_customer_churn",
+          "diamonds",
+          "energy_efficiency"
         ],
-        "server_source": "results/e3_four_dataset_20261119/summary/downstream_mean_sd.csv"
+        "predecessor_method_id": "ours",
+        "display": "Diamonds at 20% training corruption",
+        "conditions": 180,
+        "server_source": "e3_four_dataset_20261119/summary/downstream_all_seeds.csv (paper primary XGBoost score)"
+      },
+      "paper_detection_export": {
+        "file": "E3/paper_detection_per_seed.csv",
+        "server_source": "e3_four_dataset_20261119/summary/repair_all_seeds.csv",
+        "scope": "Panel-level detection and confusion counts; blank values retained."
       }
     },
     "E4": {
-      "description": "Core component ablation (german_credit, default_credit, cpu_act; XGBoost primary; seeds 42/123/456)",
-      "frozen_system_ablation": {
+      "description": "Archived XGBoost tree-policy comparisons on Core Pressure, seeds 42/123/456. Figure 4 shows paired differences.",
+      "archived_tree_policies": {
         "variants": [
           "full",
           "without_fusion",
@@ -72,10 +85,20 @@
           "without_expert"
         ],
         "server_source": "results/e4_core_ablation_20261119/summary/mean_sd.csv"
+      },
+      "prompt_variants": {
+        "file": "E4/paper_prompt_per_seed.csv",
+        "order_intervention_file": "E4/paper_order_intervention.csv",
+        "server_source": "e4_taskbook_current_20261119/summary/all_seeds.csv and order_intervention.csv",
+        "scope": "November 19 completed six-condition rerun, primary XGBoost and the metric reported for each dataset. All three seeds passed in each group."
+      },
+      "contract_comparison": {
+        "file": "E4/export_contract_per_seed.csv",
+        "scope": "Four anonymized sources, three seeds; same frozen data and variants as the contract audit."
       }
     },
     "E5": {
-      "description": "Cross-domain authentic dirty transfer (telco_churn, retinopathy; XGBoost AUC; seeds 42/123/456)",
+      "description": "Cross-domain transfer: Telco Churn and Retinopathy classification, Seoul Bike and Garment Productivity regression; seeds 42/123/456.",
       "historical_baselines": {
         "methods": [
           "raw",
@@ -90,10 +113,11 @@
       },
       "frozen_system_rerun": {
         "methods": [
-          "FULL"
+          "current_Full"
         ],
         "server_source": "results/e5_current_full_rerun_20261119/deliverables.csv"
-      }
+      },
+      "figure_protocol": "Telco compares matched final tests. Retinopathy reports PRISM on a fixed final cohort; archived Retinopathy baselines use development CV."
     },
     "E6": {
       "description": "Planner parameter scale, 4-bit NF4 quantization, and post-training audit (cpu_act; 11 conditions; seeds 42/123/456)",
@@ -102,7 +126,7 @@
       }
     },
     "E7": {
-      "description": "Quality-cost trade-off (qsar-biodeg, cpu_act, houses; 4 methods: ours, standard, llmfe, clean_then_openfe; N=5; seeds 42/123/456)",
+      "description": "Paper Figure 6: QSAR, cpu_act, houses; PRISM and LLM-FE at N=5, seeds 42/123/456.",
       "frozen_system_and_baselines": {
         "server_source": "results/e7_system_quality_cost_20261120_retry3/report/quality_cost_summary.csv"
       }
@@ -116,19 +140,23 @@
       "reg_summary": 120,
       "reg_seeds": 360,
       "cls_summary": 216,
-      "cls_seeds": 648
+      "cls_seeds": 648,
+      "normalized_comparison": 48
     },
     "E3": {
-      "mean_sd": 180,
-      "per_seed": 540
+      "paper_scores": 1260,
+      "paper_detection": 1260
     },
     "E4": {
       "mean_sd": 14,
-      "per_seed": 42
+      "per_seed": 42,
+      "prompt_per_seed": 36,
+      "export_contract_per_seed": 60,
+      "order_intervention": 6
     },
     "E5": {
       "historical_baselines": 42,
-      "frozen_prism": 6
+      "frozen_prism": 12
     },
     "E6": {
       "summary": 11,
@@ -136,9 +164,9 @@
       "proposal_quality": 132
     },
     "E7": {
-      "summary": 12,
-      "quality_seeds": 36,
-      "cost_seeds": 36
+      "summary": 6,
+      "quality_seeds": 18,
+      "cost_seeds": 18
     }
   }
 }
